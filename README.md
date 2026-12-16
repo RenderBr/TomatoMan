@@ -2,7 +2,7 @@
 
 [Play on GitHub Pages](https://renderbr.github.io/TomatoMan/index.html)
 
-Open **Tomato Man.html** in Chrome or Edge with WebGL 2 enabled. It contains the entire game and soundtrack and runs offline. The source version also runs directly from **index.html** with the other project files in place.
+For offline play, save the [standalone HTML file](https://renderbr.github.io/TomatoMan/Tomato%20Man.html) with **Save link as**. Open it in Chrome or Edge with WebGL 2 enabled. The file includes the model and all 24 songs.
 
 ## Play
 
@@ -58,14 +58,49 @@ Each track has a distinct playable instrument. Notes follow the melody and chord
 
 The sampled strings come from [FreePats Electric Guitar Clean](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html), FSBS bridge pickup, released under CC0. See **assets/guitar-CC0.txt**. The game includes the prepared samples and works offline.
 
-## Source
+## Development
 
-- **game.js** handles the track, note charts, scoring, input and sound effects. **playfield.js** draws the lanes, keycaps and feedback. **stage.js** draws the neon set.
-- Run `npm test` to simulate every chart, including over two loops of Endless, and check scoring, note timing and holds.
+Use Node.js 24 and npm. From the repository root, run
+
+```sh
+npm ci
+npm run build
+```
+
+Open `dist/index.html` in Chrome or Edge. Rebuild after editing source files. The build also refreshes the root `index.html` script bundle and writes `Tomato Man.html` for offline play. These generated outputs are ignored by Git. The music, sculpt and baked textures are included, so a normal build needs no Blender or Python installation.
+
+| File | Responsibility |
+| --- | --- |
+| `src/main.js` | Scene transitions, preferences, keyboard and touch events |
+| `src/config.js` | Song order, score keys, modes, difficulty and timing constants |
+| `src/charts.js` | Session creation, chart generation, lane assignment and mirrored rounds |
+| `src/gameplay.js` | Input timing, holds, scoring, lives and dance cues |
+| `src/music.json`, `src/arrangement.js` | Melody, chords, harmony and dynamics |
+| `src/audio.js` | Web Audio playback, previews, instrument samples and mixing |
+| `src/playfield.js`, `src/stage.js`, `src/model/` | Lanes, feedback, scenery and the 3D dancer |
+| `scripts/build.js` | Browser bundle, Pages directory and single-file offline build |
+
+### Checks and deployment
+
+[GitHub Actions](https://github.com/RenderBr/TomatoMan/actions/workflows/pages.yml) checks pull requests targeting `main` and pushes to `main`. To reproduce the checks locally with Chrome installed, run
+
+```sh
+npm ci
+npm run format:check
+npm test
+npm run build
+npm run smoke
+```
+
+Use `npm run format` to apply Prettier. The Node tests simulate every chart, including two mirror transitions in Endless, and cover early releases, timing offsets, extra taps, lives and pause behavior. The Chrome tests play a Rap Quick Play round through to results in both builds. Run `npm run smoke -- https://renderbr.github.io/TomatoMan/index.html` to check the live game.
+
+Only successful runs on `main` can deploy. The deployment job publishes the tested `dist/` artifact to GitHub Pages. Pull requests have read-only repository access. To redeploy the current version, use **Actions → Test and deploy → Run workflow** on `main`. In a fork, choose **GitHub Actions** as the Pages source before deploying.
+
+### Regenerating assets
 - The rendered music and note banks are bundled. To regenerate them use Python with NumPy, SciPy and FFmpeg with the Rubber Band filter. Run `python remix.py`, then run **voice.ps1** in Windows PowerShell with Microsoft David Desktop installed to synthesize **verse.txt**. Run `python library.py rap all pack` and `python instruments.py` to prepare the base library.
-- For the six revised tracks, place [GeneralUser-GS.sf2](https://github.com/mrbumpy409/GeneralUser-GS) in **.work**. The render uses sample indices from the bank with SHA-256 `9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe`. Run `python sessions.py all install` after the base library and finish with `node build.mjs`.
-- **sculpt.py** creates the rest mesh in Blender. **model.js**, **head.mjs** and **dance.mjs** build, light and animate the character. **moves.mjs** adds the live player reactions. **export-model.mjs** exports the base choreography to GLB.
+- For the six revised tracks, place [GeneralUser-GS.sf2](https://github.com/mrbumpy409/GeneralUser-GS) in **.work**. The render uses sample indices from the bank with SHA-256 `9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe`. Run `python sessions.py all install` after the base library and finish with `npm run build`.
+- **sculpt.py** creates the rest mesh in Blender. In **src/model/**, **model.js**, **head.mjs** and **dance.mjs** build, light and animate the character. **moves.mjs** adds the live player reactions. Run `npm run export:model` to export the base choreography to GLB.
 - **guitar.py** prepares the eight bridge samples for **assets/guitar.js** using Python, NumPy and SciPy. For regeneration, place 32 kHz mono signed 16-bit WAVs for F2, C3, E3, G3, B3, E4, G4 and C5 in **.work/strings** with their original file stems. The game already includes the processed sounds.
-- With the existing assets, `node build.mjs` repackages the HTML. After editing the model code, run `npm install` and `npm run build` with Node 24. To regenerate the Blender scene, use Blender 4.5 LTS in background mode with `--factory-startup --python studio.py` from this directory.
+- To regenerate the Blender scene, use Blender 4.5 LTS in background mode with `--factory-startup --python studio.py` from this directory.
 - To rebuild the underlying mesh, run Blender with `--factory-startup --background --python sculpt.py`. To regenerate the textures with `npm run bake`, place the 10 fps, 640 × 1120 reference crops from the supplied 720 × 1280 MP4 at `.work/source/050.jpg`, `351.jpg` and `365.jpg`. The crop begins at (40, 100) and numbering starts at zero. The baked files are included.
 - Three.js, Outfit and Barlow license files are in **assets**.

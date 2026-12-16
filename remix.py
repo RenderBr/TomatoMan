@@ -3,7 +3,7 @@ Run with Python, NumPy, SciPy and FFmpeg including its Rubber Band filter.
 The kit and electronic instruments below are synthesized at render time.
 """
 from pathlib import Path
-import base64, json, re, subprocess
+import base64, json, subprocess
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
@@ -69,9 +69,9 @@ def master(x,name):
     run('-i',wav,'-ar','44100','-c:a','aac','-b:a','192k','-movflags','+faststart',name+'.m4a')
 
 # Chords, picked hook and the order of the sixteenths in the original melody.
-ch=[[53,56,60],[49,53,56],[48,51,55],[48,51,55],[53,56,60],[49,53,56],[43,50,59],[43,50,59],
-    [53,56,60],[49,53,56],[48,51,55],[46,53,61],[44,51,60],[49,53,56],[43,50,59],[43,50,59]]
-melody=np.array(list(map(int,re.findall(r'\b\d+\b',Path('game.js').read_text().split('const melodyPart=[')[1].split('].flat()')[0]))))
+music = json.loads(Path('src/music.json').read_text())
+ch = music['chords']
+melody = np.array(music['melody']).flatten()
 assert len(melody)==128
 hooks=[[0,2,3,4,6,8,11,12,14],[0,6,7,8,14],[0,2,3,4,8,10,12,14],[0,6,7,8,12],
        [0,2,3,4,6,8,10,12],[0,2,3,4,8,10,11,12],[0,2,3,4,6,8,10,11,12,14],[0,2,3,4,6,8]]

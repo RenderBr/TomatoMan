@@ -2,13 +2,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test.cjs",
-    "build": "node compile-model.cjs && node export-model.mjs && node build.mjs",
-    "bake": "node bake.cjs"
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js",
+    "bake": "node scripts/bake.cjs",
+    "export:model": "node scripts/export-model.mjs",
+    "smoke": "node tests/smoke.js",
+    "format": "prettier --write src scripts tests index.html style.css package.json .github/workflows",
+    "format:check": "prettier --check src scripts tests index.html style.css package.json .github/workflows"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
     "sharp": "0.35.5",
     "three": "0.180.0"
+  },
+  "name": "tomato-man",
+  "engines": {
+    "node": ">=24"
   }
 }

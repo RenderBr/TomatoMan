@@ -1,6 +1,6 @@
 # Tomato Man
 
-[Play on GitHub Pages](https://renderbr.github.io/TomatoMan/)
+[Play on GitHub Pages](https://renderbr.github.io/TomatoMan/index.html)
 
 Open **Tomato Man.html** in Chrome or Edge with WebGL 2 enabled. It contains the entire game and soundtrack and runs offline. The source version also runs directly from **index.html** with the other project files in place.
 

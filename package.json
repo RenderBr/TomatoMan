@@ -4,11 +4,16 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "build": "node scripts/build.js",
-    "bake": "node scripts/bake.cjs",
-    "export:model": "node scripts/export-model.mjs",
+    "bake": "node scripts/model/bake.cjs",
+    "export:model": "node scripts/model/export-model.mjs",
     "smoke": "node tests/smoke.js",
-    "format": "prettier --write src scripts tests index.html style.css package.json .github/workflows",
-    "format:check": "prettier --check src scripts tests index.html style.css package.json .github/workflows"
+    "format": "prettier --write src scripts tests package.json .github/workflows",
+    "format:check": "prettier --check src scripts tests package.json .github/workflows"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 100,
+    "trailingComma": "all"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

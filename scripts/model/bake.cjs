@@ -30,7 +30,7 @@ function noise3(x, y, z) {
   return mix(mix(row(j, k), row(j + 1, k), g), mix(row(j, k + 1), row(j + 1, k + 1), g), h);
 }
 async function bake() {
-  const { surface } = await import('../src/model/head.mjs');
+  const { surface } = await import('../../src/model/head.mjs');
   const dir = process.argv[2] || '.work/source';
   const read = (n) =>
     sharp(dir + '/' + n + '.jpg')

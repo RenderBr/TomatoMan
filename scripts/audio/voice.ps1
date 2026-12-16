@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Speech
-$folder = Join-Path $PSScriptRoot '.work\vocals'
+$folder = Join-Path $PSScriptRoot '..\..\.work\vocals'
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
 $voice = [System.Speech.Synthesis.SpeechSynthesizer]::new()
 $voice.SelectVoice('Microsoft David Desktop')

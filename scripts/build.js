@@ -10,9 +10,13 @@ for (const name of ['face', 'lift', 'body']) {
   textures[name] = dataUrl('assets/' + name + '.jpg', 'image/jpeg');
 }
 
+const site = fileURLToPath(new URL('../dist/', import.meta.url));
+rmSync(site, { recursive: true, force: true });
+mkdirSync(site + 'assets', { recursive: true });
+const bundle = 'assets/game.bundle.js';
 await build({
   entryPoints: ['src/main.js'],
-  outfile: 'assets/game.bundle.js',
+  outfile: site + bundle,
   bundle: true,
   minify: true,
   define: { textureData: JSON.stringify(textures) },
@@ -20,11 +24,8 @@ await build({
 });
 
 // Only runtime files and their licenses belong on Pages.
-const site = fileURLToPath(new URL('../dist/', import.meta.url));
-rmSync(site, { recursive: true, force: true });
-mkdirSync(site + 'assets', { recursive: true });
-const html = read('index.html');
-const css = read('style.css');
+const html = read('src/index.html');
+const css = read('src/style.css');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((match) => match[1]);
 const licenses = [
   'outfit-LICENSE',
@@ -34,15 +35,10 @@ const licenses = [
   'GeneralUser-GS-LICENSE',
 ].map((name) => 'assets/' + name + '.txt');
 const fonts = ['assets/outfit.woff2', 'assets/barlow.woff2'];
-for (const file of [
-  'index.html',
-  'style.css',
-  'assets/logo.svg',
-  ...scripts,
-  ...fonts,
-  ...licenses,
-]) {
-  copyFileSync(file, site + file);
+writeFileSync(site + 'index.html', html);
+writeFileSync(site + 'style.css', css);
+for (const file of ['assets/logo.svg', ...scripts, ...fonts, ...licenses]) {
+  if (file !== bundle) copyFileSync(file, site + file);
 }
 
 let inlineCss = css;
@@ -59,8 +55,8 @@ const offline = html
   .replace('assets/logo.svg', dataUrl('assets/logo.svg', 'image/svg+xml'))
   .replace(
     /<script src="([^"]+)"><\/script>/g,
-    (_, file) => '<script>' + read(file).replaceAll(/<\/script/gi, '<\\/script') + '</script>',
+    (_, file) =>
+      '<script>' + read(site + file).replaceAll(/<\/script/gi, '<\\/script') + '</script>',
   );
-writeFileSync('Tomato Man.html', offline);
-copyFileSync('Tomato Man.html', site + 'Tomato Man.html');
-console.log('Built dist/ and Tomato Man.html');
+writeFileSync(site + 'Tomato Man.html', offline);
+console.log('Built dist/index.html and dist/Tomato Man.html');

@@ -7,7 +7,7 @@ globalThis.FileReader = class {
     this.onloadend();
   }
 };
-import { character } from '../src/model/model.js';
+import { character } from '../../src/model/model.js';
 const { model, pose } = character(
   readFileSync('assets/sculpt.bin', 'base64'),
   () => new T.Texture(),
@@ -74,5 +74,5 @@ const header = Buffer.from(input.subarray(0, 20)),
 chunk.writeUInt32LE(bin.length);
 header.writeUInt32LE(desc.length, 12);
 header.writeUInt32LE(desc.length + bin.length + 28, 8);
-writeFileSync('Tomato Man.glb', Buffer.concat([header, desc, chunk, bin]));
+writeFileSync('media/models/Tomato Man.glb', Buffer.concat([header, desc, chunk, bin]));
 console.log(json.images.length, json.nodes.length, json.animations[0].channels.length);

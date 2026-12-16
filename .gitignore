@@ -3,6 +3,3 @@ node_modules/
 *.blend1
 __pycache__/
 dist/
-assets/game.bundle.js
-assets/model.bundle.js
-Tomato Man.html

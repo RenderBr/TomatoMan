@@ -8,6 +8,7 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
+audio_dir=Path('media/audio')
 work=Path('.work/remix')
 work.mkdir(exist_ok=True,parents=True)
 src=work/'source.m4a'
@@ -66,7 +67,7 @@ def master(x,name):
     print(name,np.round(np.std(x.reshape(6,-1),axis=1),3),flush=True)
     wav=work/(name+'.wav')
     wavfile.write(wav,rate,(x*32767).astype('<i2'))
-    run('-i',wav,'-ar','44100','-c:a','aac','-b:a','192k','-movflags','+faststart',name+'.m4a')
+    run('-i',wav,'-ar','44100','-c:a','aac','-b:a','192k','-movflags','+faststart',audio_dir/(name+'.m4a'))
 
 # Chords, picked hook and the order of the sixteenths in the original melody.
 music = json.loads(Path('src/music.json').read_text())
@@ -324,7 +325,7 @@ def country():
 if __name__=='__main__':
     dubstep()
     country()
-    enc=lambda name:base64.b64encode(Path(name+'.m4a').read_bytes()).decode()
+    enc=lambda name:base64.b64encode((audio_dir/(name+'.m4a')).read_bytes()).decode()
     patterns='const remixPatterns='+json.dumps([drops,hooks])+';\n'
     Path('assets/remixes.js').write_text(patterns+'const remixes='+json.dumps([enc('Dubstep'),enc('Country')])+';\n')
 

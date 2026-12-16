@@ -3,7 +3,8 @@ import bpy, math, base64, tempfile
 from pathlib import Path
 from mathutils import Vector
 
-folder=Path.cwd()
+folder=Path(__file__).resolve().parents[2]
+models=folder/'media'/'models'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 s=bpy.context.scene
@@ -11,7 +12,7 @@ s.render.fps=30
 s.frame_start=0
 s.frame_end=1727
 s.sync_mode='AUDIO_SYNC'
-bpy.ops.import_scene.gltf(filepath=str(folder/'Tomato Man.glb'))
+bpy.ops.import_scene.gltf(filepath=str(models/'Tomato Man.glb'))
 s.objects['Mesh_0'].name='Body • skinned'
 s.objects['TomatoBody'].name='Dancer'
 s.objects['Dancer'].show_in_front=False
@@ -140,5 +141,5 @@ for area in bpy.context.screen.areas:
         space.shading.color_type='TEXTURE'
         space.shading.studio_light='paint.sl'
 s.render.filepath='//renders/Tomato'
-bpy.ops.wm.save_as_mainfile(filepath=str(folder/'Tomato Man.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(models/'Tomato Man.blend'),compress=True)
 print('Packed',len(s.objects['Dancer'].data.bones),'bones,',len(bpy.data.images),'images and',track.sound.packed_file.size,'audio bytes')

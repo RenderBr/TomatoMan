@@ -337,8 +337,9 @@ def install():
     extra=json.loads((out/'Dubstep.json').read_text())
     encoded=lambda p:base64.b64encode(p.read_bytes()).decode()
     for name,path in [('Rap','Tomato Man Rap.m4a'),('Dubstep','Dubstep.m4a')]:
-        shutil.copyfile(out/(name+'.m4a'),path)
-    Path('assets/remixes.js').write_text('const remixPatterns='+json.dumps([drops,hooks])+';\nconst dubstep='+json.dumps(extra)+';\nconst remixes='+json.dumps([encoded(Path('Dubstep.m4a')),encoded(Path('Country.m4a'))])+';\n')
+        shutil.copyfile(out/(name+'.m4a'),audio_dir/path)
+    remixes=[encoded(audio_dir/'Dubstep.m4a'),encoded(audio_dir/'Country.m4a')]
+    Path('assets/remixes.js').write_text('const remixPatterns='+json.dumps([drops,hooks])+';\nconst dubstep='+json.dumps(extra)+';\nconst remixes='+json.dumps(remixes)+';\n')
     path=Path('assets/instruments.js')
     patches=json.loads(path.read_text().split('=',1)[1].strip().strip(';'))
     changes=[(4,'Lead guitar',.93,1.06),(10,'Muted guitar',1.03,.72),(7,'Rotary organ',.96,.64),

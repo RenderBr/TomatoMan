@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 850 444">
+<defs>
+  <linearGradient id="snow" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset=".43" stop-color="#fffdfd"/><stop offset=".67" stop-color="#e8e1ff"/><stop offset="1" stop-color="#b797ff"/>
+  </linearGradient>
+  <linearGradient id="heat" x2="0" y2="1">
+    <stop stop-color="#fff27d"/><stop offset=".22" stop-color="#ffbd35"/><stop offset=".55" stop-color="#ff632b"/><stop offset="1" stop-color="#ff2366"/>
+  </linearGradient>
+  <linearGradient id="leaf" x2=".2" y2=".95">
+    <stop stop-color="#ebff69"/><stop offset=".44" stop-color="#94fa26"/><stop offset="1" stop-color="#10ca78"/>
+  </linearGradient>
+  <path id="t" d="M0 0H104V35H72V126H32V35H0Z"/>
+  <path id="o" fill-rule="evenodd" d="M55-2C96-2 110 17 110 62S96 128 55 128 0 108 0 62 14-2 55-2ZM55 30Q40 30 40 49V79Q40 96 55 96T70 79V49Q70 30 55 30Z"/>
+  <path id="m" d="M0 0H46L66 50 86 0H132V126H95V61L75 108H55L36 61V126H0Z"/>
+  <path id="a" fill-rule="evenodd" d="M-2 126 29 0H86L117 126H75L71 105H43L39 126ZM48 76H66L57 29Z"/>
+  <path id="n" d="M0 0H41L75 60V0H112V126H73L37 65V126H0Z"/>
+  <g id="top">
+    <use xlink:href="#t"/><use xlink:href="#o" x="111"/><use xlink:href="#m" x="230"/>
+    <use xlink:href="#a" x="371"/><use xlink:href="#t" x="478"/><use xlink:href="#o" x="589"/>
+  </g>
+  <g id="bottom" transform="translate(95 143) scale(1.36 1.17)">
+    <use xlink:href="#m"/><use xlink:href="#a" x="142"/><use xlink:href="#n" x="266"/>
+  </g>
+  <g id="letters"><use xlink:href="#top"/><use xlink:href="#bottom"/></g>
+  <path id="wing" d="M-4 160H77V185H9ZM14 200H77V223H27ZM34 238H77V259H46Z"/>
+  <path id="sprout" d="M632 1Q594-4 578-43Q611-40 633-20Q635-45 650-60Q664-40 659-21Q693-39 717-30Q693-1 656 2L644 10Z"/>
+  <path id="spark" d="M0-35C3-6 5-4 32 0 5 3 4 6 0 35-4 6-5 4-32 0-6-4-4-6 0-35Z"/>
+</defs>
+<g transform="translate(96 101) rotate(-5 350 145) skewX(-10)" stroke-linejoin="round">
+  <g stroke="#160d40" stroke-width="19" fill="#160d40">
+    <use xlink:href="#letters" y="22" x="-3"/><use xlink:href="#letters"/>
+    <use xlink:href="#wing" y="6"/><use xlink:href="#wing" transform="translate(702 6) scale(-1 1)"/>
+    <use xlink:href="#sprout"/>
+  </g>
+  <g stroke-width="4">
+    <use xlink:href="#top" y="17" fill="#6737d8" stroke="#6737d8"/>
+    <use xlink:href="#top" y="10" fill="#8355f9" stroke="#8355f9"/>
+    <use xlink:href="#top" fill="url(#snow)" stroke="white"/>
+    <use xlink:href="#bottom" y="17" fill="#9b0759" stroke="#9b0759"/>
+    <use xlink:href="#bottom" y="10" fill="#f6155d" stroke="#f6155d"/>
+    <use xlink:href="#bottom" fill="url(#heat)" stroke="#ffdb70"/>
+    <use xlink:href="#wing" fill="url(#heat)"/><use xlink:href="#wing" transform="translate(702) scale(-1 1)" fill="url(#heat)"/>
+  </g>
+  <use xlink:href="#sprout" stroke="#160d40" stroke-width="13" fill="url(#leaf)"/>
+  <use xlink:href="#sprout" fill="url(#leaf)" stroke="#c9ff6a" stroke-width="2"/>
+</g>
+<g fill="#fff">
+  <use xlink:href="#spark" transform="translate(105 137) scale(1.14)"/>
+  <use xlink:href="#spark" transform="translate(637 335) scale(.78)"/>
+  <use xlink:href="#spark" transform="translate(68 115) scale(.31)"/>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.cjs",
+    "build": "node compile-model.cjs && node export-model.mjs && node build.mjs",
+    "bake": "node bake.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.35.5",
+    "three": "0.180.0"
+  }
+}
